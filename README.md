@@ -37,7 +37,8 @@
 - [Issue Templates](.github/ISSUE_TEMPLATE/)
 - [Danh mục nhãn](docs/labels.csv)
 - [Các yêu cầu khởi tạo](docs/requirements.md)
-- Kanban Board và Traceability Matrix sẽ được liên kết sau khi tạo trên GitHub.
+- [Kanban Board](https://github.com/users/Vinh-all/projects/1)
+- [Traceability Matrix](docs/requirements.md#ma-trận-truy-vết)
 
 ## Thiết lập trên GitHub
 
@@ -45,4 +46,4 @@
 2. Tạo nhãn theo `docs/labels.csv` trước khi dùng mẫu issue.
 3. Tạo các milestone NEED và board với các trạng thái ở trên.
 4. Tạo issue từ danh mục yêu cầu, cập nhật liên kết hai chiều giữa NEED, FEAT và UC.
-5. Thay `OWNER` trong `.github/ISSUE_TEMPLATE/config.yml` bằng tài khoản hoặc tổ chức sở hữu repo và cập nhật liên kết Projects thực tế. Bật Discussions nếu sử dụng liên kết đó.
+5. Bật Discussions nếu sử dụng liên kết thảo luận trong `config.yml`.
