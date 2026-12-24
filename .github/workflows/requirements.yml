@@ -1,0 +1,48 @@
+name: Quản lý yêu cầu TMS
+
+on:
+  issues:
+    types: [opened]
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+jobs:
+  label-issue:
+    if: github.event_name == 'issues'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const rules = [
+              [/\[FEAT\]|\bFEAT-\d+/i, ['feature', 'needs-analysis']],
+              [/\[UC\]|\bUC-/i, ['use-case', 'needs-analysis']],
+              [/\[SUPL\]|\bSUPL-/i, ['non-functional']],
+              [/\[BUG\]/i, ['bug']],
+              [/\[CR\]/i, ['change-request']]
+            ];
+            const labels = new Set();
+            for (const [pattern, names] of rules) {
+              if (pattern.test(issue.title)) names.forEach(name => labels.add(name));
+            }
+            const need = issue.title.match(/\bNEED-0[123]\b/i);
+            if (need) labels.add(need[0].toUpperCase());
+            if (labels.size) {
+              await github.rest.issues.addLabels({
+                ...context.repo, issue_number: issue.number, labels: [...labels]
+              });
+            }
+
+  check-pr-reference:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kiểm tra tham chiếu issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = context.payload.pull_request.body || '';
+            if (!/(?:^|\s)#\d+\b|https:\/\/github\.com\/[^\s/]+\/[^\s/]+\/issues\/\d+\b/.test(body)) {
+              core.setFailed('PR cần nhắc đến ít nhất một issue, ví dụ Closes #4.');
+            }
