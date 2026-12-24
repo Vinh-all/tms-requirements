@@ -9,10 +9,10 @@
 
 ## Cấu trúc quản lý yêu cầu
 
-- **NEED:** Nhu cầu, quản lý bằng milestone hoặc nhãn NEED.
-- **FEAT:** Tính năng, dùng issue gắn nhãn `feature` làm epic.
-- **UC:** Ca sử dụng, dùng issue gắn nhãn `use-case`.
-- **SUPL:** Yêu cầu phi chức năng, dùng nhãn `non-functional`.
+- **NEED:** Nhu cầu, quản lý bằng milestone và nhãn NEED.
+- **FEAT:** Tính năng, dùng issue gắn nhãn feature làm epic.
+- **UC:** Ca sử dụng, dùng issue gắn nhãn use-case.
+- **SUPL:** Yêu cầu phi chức năng, dùng nhãn non-functional.
 
 ## Trạng thái yêu cầu
 
@@ -30,20 +30,20 @@
 - Mỗi UC liên kết đến FEAT và NEED tương ứng.
 - Mỗi FEAT liệt kê UC con bằng task list.
 - Mỗi PR phải nhắc đến ít nhất một issue.
-- Các mã yêu cầu là mã nghiệp vụ. Sau khi tạo issue, bổ sung liên kết `#số-issue` thực tế.
+- Ma trận ghi liên kết GitHub và Jira. Các đề xuất cần BA/PO xác nhận.
 
 ## Liên kết nhanh
 
-- [Issue Templates](.github/ISSUE_TEMPLATE/)
+- [Issue Templates](https://github.com/Vinh-all/tms-requirements/issues/new/choose)
 - [Danh mục nhãn](docs/labels.csv)
-- [Các yêu cầu khởi tạo](docs/requirements.md)
-- [Kanban Board](https://github.com/users/Vinh-all/projects/1)
 - [Traceability Matrix](docs/requirements.md#ma-trận-truy-vết)
+- [Kanban Board](https://github.com/users/Vinh-all/projects/1)
+- [Jira TMS](https://ictu-team-riicr5m1.atlassian.net/jira/software/projects/TMS/boards/34)
+- [GitHub Actions](https://github.com/Vinh-all/tms-requirements/actions)
 
-## Thiết lập trên GitHub
+## Quy trình
 
-1. Tạo repository `tms-requirements`, đưa các tệp này lên nhánh mặc định.
-2. Tạo nhãn theo `docs/labels.csv` trước khi dùng mẫu issue.
-3. Tạo các milestone NEED và board với các trạng thái ở trên.
-4. Tạo issue từ danh mục yêu cầu, cập nhật liên kết hai chiều giữa NEED, FEAT và UC.
-5. Bật Discussions nếu sử dụng liên kết thảo luận trong `config.yml`.
+1. Chọn mẫu issue phù hợp để gán nhãn ban đầu. Bổ sung milestone và liên kết truy vết.
+2. GitHub Actions kiểm tra nhãn và tham chiếu issue trong PR.
+3. Projects tự thêm issue và PR của repository vào board, đặt mục mới ở Backlog và chuyển sang Done khi PR được merge hoặc issue được đóng.
+4. Cập nhật ma trận khi thay đổi liên kết. BA/PO xác nhận các đề xuất trước khi phê duyệt.
