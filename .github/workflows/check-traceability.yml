@@ -1,0 +1,27 @@
+name: Weekly requirements traceability
+
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check open use cases for FEAT references
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh issue list --state open --label use-case --limit 1000 --json number,title,body > issues.json
+          python3 - <<'PY'
+          import json, re, sys
+          with open('issues.json', encoding='utf-8') as source:
+              issues = json.load(source)
+          missing = [issue for issue in issues if not re.search(r'\bFEAT-\d+\b', (issue.get('title') or '') + ' ' + (issue.get('body') or ''), re.I)]
+          for issue in missing:
+              print(f"::warning::Issue #{issue['number']} has no FEAT ID reference")
+          print(f'Checked {len(issues)} open use cases; {len(missing)} missing FEAT IDs.')
+          sys.exit(1 if missing else 0)
+          PY
